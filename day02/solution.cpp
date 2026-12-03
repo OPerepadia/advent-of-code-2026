@@ -17,20 +17,46 @@ int get_travel_distance(const char& curr, const char& next){
     }
 }
 
-int main()
-{
+int total_distance(const std::string& program){
     int distance = 0;
     char curr_wp = 'r';
-    char next_wp;
+    for(const char& wp : program){
+        distance += get_travel_distance(curr_wp, wp);
+        curr_wp = wp;
+    }
+    return distance;
+}
 
-    while(std::cin) {
-        next_wp = std::cin.get();
-        
-        if (next_wp == EOF) break;
-        
-        distance += get_travel_distance(curr_wp, next_wp);
-        curr_wp = next_wp;
+void rearrange_program(std::string& program) {
+
+    int counts[6] = {0};
+    for(const char& wp : program){
+        counts[sequence.find(wp)]++;
     }
 
-    std::cout << distance << "\n";
+    program = std::string(counts[0], sequence[0]);
+    for(int i=5; i>0; i--) {
+        program += std::string(counts[i], sequence[i]);
+    }
+}
+
+int main()
+{
+    std::string program;
+
+    while(std::cin) {
+        char next_wp = std::cin.get();
+        if (sequence.find(next_wp) != std::string::npos) {
+            program += next_wp;
+        }
+    }
+
+    int distance = total_distance(program);
+    std::cout << "Total travel distance: " << distance << "\n";
+
+    // Part two
+    rearrange_program(program);
+
+    distance = total_distance(program);
+    std::cout << "Distance after rearrangement: " << distance << "\n";
 }
