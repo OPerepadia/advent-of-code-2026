@@ -57,10 +57,35 @@ int main()
     int sum = 0;
     for (const auto n : numbers ) {
         sum += n;
-        std:: cout << n << " ";
+        // std:: cout << n << " ";
     }   
-    std:: cout << "\n" << sum << "\n";
-    
+    std:: cout << "sum = " << sum << "\n";
+
+    // Part 2
+
+    std::vector<int> pile {0};
+    std::vector<bool> seen (10000, false);
+    int sum2 = 0;
+
+    while (!pile.empty()) {
+        int shown = pile.back();
+        pile.pop_back();
+
+        if (seen[shown]) continue;
+        seen[shown] = true;
+        sum2 += shown;
+
+        for (const Button& btn : buttons) {
+            int candidate = shown;
+            applyButtonPress(candidate, btn);
+
+            if(candidate > 9999) continue;
+            if(seen[candidate]) continue;
+            pile.push_back(candidate);
+        }
+    }
+
+    std::cout << "sum2 = " << sum2 << "\n";
 }
 
 void applyButtonPress(int& value, const Button& button) {
